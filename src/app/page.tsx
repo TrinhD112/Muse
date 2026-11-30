@@ -39,9 +39,6 @@ export default async function Home({
         {/* Mood Discovery */}
         <MoodSection />
 
-        {/* Mood Discovery */}
-        <MoodSection />
-
         {/* Music Track List */}
          <TrackList />
 

@@ -1,0 +1,20 @@
+
+export const genres = [
+  { name: "All Music", tag: "", color: "#352e45" },
+  { name: "Pop", tag: "pop", color: "#9a4768" },
+  { name: "Rock", tag: "rock", color: "#8d453b" },
+  { name: "Hip-hop", tag: "hiphop", color: "#67468e" },
+  { name: "Electronic", tag: "electronic", color: "#3c548b" },
+  { name: "R&B", tag: "rnb", color: "#986448" },
+  { name: "Jazz", tag: "jazz", color: "#396c63" },
+  { name: "Classical", tag: "classical", color: "#82704b" },
+  { name: "Lo-Fi", tag: "lofi", color: "#594773" },
+  { name: "Metal", tag: "metal", color: "#424553" },
+  { name: "House", tag: "house", color: "#74518f" },
+  { name: "Country", tag: "country", color: "#87613d" },
+  { name: "Blues", tag: "blues", color: "#365e78" },
+  { name: "Reggae", tag: "reggae", color: "#827936" },
+  { name: "Ambient", tag: "ambient", color: "#465d75" },
+  { name: "Alternative", tag: "alternative", color: "#59704a" },
+  { name: "Folk", tag: "folk", color: "#876f58" },
+];

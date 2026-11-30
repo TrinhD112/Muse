@@ -14,7 +14,7 @@ import {
 
 const navigation = [
   { name: "Discover", href: "/" },
-  { name: "Explore", href: "/#moods" },
+  { name: "Explore", href: "/#genres" },
   { name: "Collection", href: "/#discoveries" },
 ];
 
