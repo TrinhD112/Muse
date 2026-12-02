@@ -1,6 +1,7 @@
 
 "use client";
-
+import { Heart } from "lucide-react";
+import { useLikedSongs } from "@/hooks/useLikedSongs";
 import { useEffect, useState } from "react";
 import {
   AudioWaveform,
@@ -25,6 +26,13 @@ function formatTime(seconds: number) {
 }
 
 export default function TrackList() {
+  const {
+    likedIds,
+    ready,
+    saving,
+    likeError,
+  toggleLike,
+  } = useLikedSongs();
   const [tracks, setTracks] = useState<Track[]>([]);
   const [query, setQuery] = useState("");
   const [request, setRequest] = useState({
@@ -293,7 +301,14 @@ export default function TrackList() {
             </p>
           </div>
         )}
-
+          {likeError && (
+          <p
+            role="alert"
+            className="rounded-xl border border-primary/20 bg-primary/10 p-4 text-sm text-primary"
+          >
+            {likeError}
+          </p>
+        )}
         {/* Track List */}
         {tracks.length > 0 && (
           <div className="overflow-hidden rounded-3xl border border-border bg-surface/50">
@@ -373,6 +388,33 @@ export default function TrackList() {
                   <span className="hidden w-12 text-right text-xs text-muted sm:block">
                     {formatTime(track.duration || 0)}
                   </span>
+                  
+                  {/* Like Button */}
+                  <button
+                    type="button"
+                    aria-label={
+                      likedIds.has(track.id)
+                        ? "Remove from liked songs"
+                        : "Add to liked songs"
+                    }
+                    aria-pressed={likedIds.has(track.id)}
+                    disabled={!ready || saving}
+                    onClick={() => toggleLike(track)}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition hover:scale-110 disabled:opacity-50 ${
+                      likedIds.has(track.id)
+                        ? "text-primary"
+                        : "text-muted hover:text-primary"
+                    }`}
+                  >
+                    <Heart
+                      size={21}
+                      fill={
+                        likedIds.has(track.id)
+                          ? "currentColor"
+                          : "none"
+                      }
+                    />
+                  </button>
 
                   {/* Play Button */}
                   <button

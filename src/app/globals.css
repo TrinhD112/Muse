@@ -81,3 +81,54 @@ button, a, input {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
+
+
+/* =====================================
+   MUSE APPLICATION PREFERENCES
+===================================== */
+
+/* Compact library layout */
+
+:root[data-muse-compact="1"] #tracks article,
+:root[data-muse-compact="1"] #liked-songs article {
+  padding: 8px 12px !important;
+  gap: 10px !important;
+}
+
+:root[data-muse-compact="1"] #tracks article > div:first-of-type,
+:root[data-muse-compact="1"] #liked-songs article > div:first-of-type {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+:root[data-muse-compact="1"] #tracks article button,
+:root[data-muse-compact="1"] #liked-songs article button {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+
+/* Reduce motion */
+
+:root[data-muse-motion="1"] *,
+:root[data-muse-motion="1"] *::before,
+:root[data-muse-motion="1"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+
+/* Respect operating system accessibility settings */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

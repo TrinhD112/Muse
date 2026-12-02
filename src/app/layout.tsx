@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-
+import MusePreferences from "@/components/layout/MusePreferences";
 import MusicPlayer from "@/components/player/MusicPlayer";
 import AudioEngine from "@/components/player/AudioEngine";
 
@@ -38,6 +38,8 @@ export default function RootLayout({
         className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
       >
         <div className="min-h-screen pb-36">
+
+          <MusePreferences />
           {children}
         </div>
 
