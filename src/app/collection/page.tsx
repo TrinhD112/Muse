@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import PlaylistSection from "@/components/music/PlaylistSection";
 
 import {
   Heart,
@@ -293,48 +294,46 @@ function PersonalLibrary({
     <div className="space-y-10">
 
       {/* Collection Cards */}
-      <div className="grid gap-4 sm:grid-cols-2">
+      
+{/* Collection Cards */}
 
-        <a
-          href="#liked-songs"
-          className="group relative overflow-hidden rounded-3xl bg-linear-to-br from-[#7956aa] to-[#302344] p-7"
-        >
-          <Heart
-            size={110}
-            className="absolute -bottom-5 -right-3 rotate-12 text-white/10"
-          />
+<div>
 
-          <Heart
-            size={36}
-            className="mb-8 text-white"
-            fill="currentColor"
-          />
+    <a
+        href="#liked-songs"
+        className="group relative block overflow-hidden rounded-3xl bg-linear-to-br from-[#7956aa] to-[#302344] p-8"
+    >
 
-          <h2 className="font-display text-3xl font-bold text-white">
-            Liked Songs
-          </h2>
+        <Heart
+        size={150}
+        className="absolute -bottom-8 -right-4 rotate-12 text-white/10"
+        />
 
-          <p className="mt-2 text-sm text-white/70">
-            {songs.length} saved tracks
-          </p>
-        </a>
+        <Heart
+        size={38}
+        className="mb-8 text-white"
+        fill="currentColor"
+        />
 
-        <div className="rounded-3xl border border-border bg-surface p-7">
-          <ListMusic
-            size={36}
-            className="mb-8 text-primary"
-          />
+        <h2 className="font-display text-3xl font-bold text-white">
+        Liked Songs
+        </h2>
 
-          <h2 className="font-display text-3xl font-bold">
-            Your Playlists
-          </h2>
+        <p className="mt-2 text-sm text-white/70">
+        {songs.length} saved tracks
+        </p>
 
-          <p className="mt-2 text-sm text-muted">
-            Coming soon
-          </p>
-        </div>
+    </a>
 
-      </div>
+    </div>
+
+{/* Personal Playlists */}
+
+<PlaylistSection
+  key={userId}
+  userId={userId}
+/>
+
 
       {/* Liked Songs */}
       <section

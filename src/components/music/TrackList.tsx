@@ -1,5 +1,6 @@
 
 "use client";
+import TrackActions from "@/components/music/TrackActions";
 import { Heart } from "lucide-react";
 import { useLikedSongs } from "@/hooks/useLikedSongs";
 import { useEffect, useState } from "react";
@@ -415,6 +416,9 @@ export default function TrackList() {
                       }
                     />
                   </button>
+
+                  {/* Track Actions */}
+                  <TrackActions track={track} />
 
                   {/* Play Button */}
                   <button
